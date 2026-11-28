@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mock Gmail</title>
+<script>
+  // ?native=dark simulates Gmail's own dark theme (dark list, light message area)
+  if (new URLSearchParams(location.search).get('native') === 'dark') document.documentElement.setAttribute('data-native', 'dark');
+</script>
+<link rel="stylesheet" href="../extension/content.css">
+<script src="chrome-shim.js"></script>
+<script src="../extension/themes.js"></script>
+<script src="../extension/content.js"></script>
+<style>
+  body { margin: 0; font: 14px/1.45 Roboto, Arial, sans-serif; color: #202124; background: #f6f8fc; }
+  .top { height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+  .logo { font-size: 22px; color: #5f6368; display: flex; align-items: center; gap: 8px; }
+  .search { flex: 1; max-width: 680px; height: 44px; border-radius: 24px; background: #eaf1fb; border: 0; padding: 0 20px; font-size: 16px; color: #202124; }
+  .wrap { display: flex; }
+  nav { width: 220px; padding: 8px; }
+  nav a { display: block; padding: 6px 16px; border-radius: 16px; color: #202124; text-decoration: none; }
+  nav a.on { background: #d3e3fd; font-weight: 700; color: #001d35; }
+  [role=main] { flex: 1; margin: 0 16px 16px 0; }
+  .card { background: #ffffff; border-radius: 16px; padding: 20px 24px; }
+  h2.hP { font-size: 22px; font-weight: 400; margin: 0 0 16px; }
+  .gE { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  .gE img { width: 40px; height: 40px; border-radius: 50%; }
+  .gD { font-weight: 700; } .g3 { color: #5f6368; font-size: 12px; margin-left: auto; }
+  .chip { display: inline-block; background: #e8f0fe; color: #174ea6; border-radius: 4px; padding: 0 6px; font-size: 12px; }
+  .msg + .msg { border-top: 1px solid #e0e0e0; margin-top: 16px; padding-top: 8px; }
+
+  /* Simulated Gmail native dark theme */
+  html[data-native=dark] body { background: #111111; color: #e3e3e3; }
+  html[data-native=dark] nav a { color: #e3e3e3; }
+  html[data-native=dark] nav a.on { background: #41464c; color: #ffffff; }
+  html[data-native=dark] .search { background: #2a2a2a; color: #e3e3e3; }
+  html[data-native=dark] .logo { color: #e3e3e3; }
+  html[data-native=dark] .card { background: #ffffff; color: #202124; } /* the area that stays light */
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo"><span style="color:#ea4335;font-weight:700">M</span> Gmail</div>
+    <input class="search" placeholder="Postalarda arayın" aria-label="Postalarda arayın">
+  </div>
+  <div class="wrap">
+    <nav role="navigation">
+      <a class="on" href="#inbox">Gelen Kutusu</a>
+      <a href="#starred">Yıldızlı</a>
+      <a href="#snoozed">Ertelenenler</a>
+      <a href="#sent">Gönderilmiş Postalar</a>
+      <a href="#drafts">Taslaklar</a>
+    </nav>
+    <div role="main">
+      <div class="card">
+        <h2 class="hP">Haftalık bülten: Kasım güncellemeleri <span class="chip">Gelen Kutusu</span></h2>
+
+        <!-- Message 1: plain text e-mail -->
+        <div class="msg">
+          <div class="gE">
+            <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f4b400'/%3E%3Ctext x='20' y='27' font-size='20' text-anchor='middle' fill='%23fff' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
+            <span class="gD">Ayşe Yılmaz</span><span class="g3">10:42</span>
+          </div>
+          <div class="ii gt"><div class="a3s aiL" id="m1">
+            <div dir="ltr">Merhaba,<br><br>Toplantı notlarını ekte paylaşıyorum. Perşembe saat 14:00 uygun mu?
+            <br><br><span style="color:#888888">-- <br>Ayşe Yılmaz · Ürün Yöneticisi</span></div>
+            <div class="gmail_quote"><div style="color:#9e9e9e">Önceki mesaj: Pazartesi günü görüşelim mi?</div></div>
+          </div></div>
+        </div>
+
+        <!-- Message 2: typical HTML newsletter -->
+        <div class="msg">
+          <div class="gE">
+            <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%231a73e8'/%3E%3Ctext x='20' y='27' font-size='20' text-anchor='middle' fill='%23fff' font-family='Arial'%3EB%3C/text%3E%3C/svg%3E">
+            <span class="gD">Bülten Ekibi</span><span class="g3">09:15</span>
+          </div>
+          <div class="ii gt"><div class="a3s aiL" id="m2">
+            <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0;overflow:hidden">Gizli önizleme metni</div>
+            <span style="color:#ffffff;font-size:12px">tracking-hidden-text</span>
+            <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#eeeeee"><tr><td align="center" style="padding:16px">
+              <table width="560" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="font-family:Arial,sans-serif">
+                <tr><td bgcolor="#1a73e8" style="padding:24px;color:#ffffff;font-size:26px;font-weight:bold" id="hdr">Kasım Bülteni</td></tr>
+                <tr><td style="padding:24px 24px 8px;color:#333333;font-size:15px" id="body-text">
+                  Bu ay ürünümüze <a href="#" style="color:#1a73e8" id="link">yeni özellikler</a> ekledik. Aşağıda öne çıkanları bulabilirsiniz.
+                </td></tr>
+                <tr><td style="padding:8px 24px">
+                  <img id="photo" width="512" height="160" alt="Kampanya görseli" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff7a59'/%3E%3Cstop offset='.5' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%2306d6a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='160' fill='url(%23g)'/%3E%3Ccircle cx='420' cy='60' r='34' fill='%23ffffff' opacity='.85'/%3E%3Cpath d='M0 140 L120 80 L220 130 L330 70 L512 140 L512 160 L0 160Z' fill='%23264653'/%3E%3C/svg%3E">
+                </td></tr>
+                <tr><td style="padding:8px 24px"><table width="100%" cellpadding="0" cellspacing="0"><tr><td id="video" height="200" align="center" style="background:#333 url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 200'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f4d35e'/%3E%3Cstop offset='1' stop-color='%23ee964b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='200' fill='url(%23s)'/%3E%3Crect x='300' y='30' width='170' height='140' rx='8' fill='%23f7f7f2'/%3E%3Ccircle cx='385' cy='85' r='30' fill='%23222'/%3E%3Crect x='340' y='120' width='90' height='40' rx='14' fill='%23333'/%3E%3Crect x='30' y='40' width='220' height='34' fill='%2356e33a'/%3E%3Crect x='30' y='90' width='180' height='34' fill='%2356e33a'/%3E%3C/svg%3E&quot;) center/cover no-repeat"><a href="#"><img id="play" width="68" height="48" alt="Play video" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Crect width='68' height='48' rx='12' fill='%23212121' fill-opacity='.85'/%3E%3Cpath d='M27 14 L47 24 L27 34Z' fill='%23fff'/%3E%3C/svg%3E"></a></td></tr></table></td></tr>
+                <tr><td style="padding:8px 24px"><table bgcolor="#fff3cd" width="100%"><tr><td style="padding:12px;color:#856404" id="warn">⚠️ Not: Eski sürüm 30 Kasım'da kapanacak.</td></tr></table></td></tr>
+                <tr><td align="center" style="padding:16px"><a href="#" id="btn" style="background:#34a853;color:#ffffff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block">Hemen Dene</a></td></tr>
+                <tr><td style="padding:16px 24px;color:#b0b0b0;font-size:12px" id="footer">
+                  Bu e-postayı abone olduğunuz için aldınız. <font color="#c8c8c8" id="unsub">Abonelikten çık</font> · Adres: Örnek Sk. No:1 İstanbul
+                </td></tr>
+              </table>
+            </td></tr></table>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusk promo tiles</title>
+<!-- ?t=small -> 440x280 small promo tile, ?t=marquee -> 1400x560 marquee tile -->
+<style>
+  @font-face { font-family: Inter; src: url("../../extension/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; }
+  body { overflow: hidden; font-family: Inter, system-ui, sans-serif; color: #f2f2f2; position: relative;
+         background: radial-gradient(120% 140% at 0% 0%, #2a2c33 0%, #15161a 55%, #0e0f12 100%); }
+  .tile { display: none; position: absolute; inset: 0; }
+  .tile.on { display: block; }
+  .name { font-weight: 700; letter-spacing: -0.03em; margin: 0; }
+  .tag { color: #b5b7bd; margin: 0; font-weight: 450; }
+
+  /* Small tile: few words, readable when shrunk */
+  .small .icon { position: absolute; left: 40px; top: 50%; width: 132px; height: 132px; transform: translateY(-50%); }
+  .small .text { position: absolute; left: 196px; right: 28px; top: 50%; transform: translateY(-50%); }
+  .small .name { font-size: 56px; line-height: 1; }
+  .small .tag { font-size: 22px; line-height: 1.25; margin-top: 10px; }
+
+  /* Marquee */
+  .marquee .icon { position: absolute; left: 96px; top: 120px; width: 112px; height: 112px; }
+  .marquee .name { position: absolute; left: 96px; top: 256px; font-size: 84px; line-height: 1; }
+  .marquee .tag { position: absolute; left: 96px; top: 360px; width: 470px; font-size: 28px; line-height: 1.3; }
+  .shot { position: absolute; left: 640px; top: 72px; width: 860px; height: 540px; border-radius: 14px; overflow: hidden;
+          background: #000; box-shadow: 0 0 0 1px #2c2d31, 0 30px 80px rgba(0,0,0,.6); }
+  .shot .bar { height: 30px; background: #26272b; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a4b50; }
+  .shot .view { position: relative; height: 510px; overflow: hidden; }
+  .shot iframe { position: absolute; left: 0; top: 0; border: 0; width: 1440px; height: 900px; transform-origin: 0 0; transform: scale(0.62); }
+</style>
+</head>
+<body>
+  <section class="tile small">
+    <img class="icon" src="../../extension/icons/icon128.png" alt="">
+    <div class="text">
+      <p class="name">Dusk</p>
+      <p class="tag">Dark mode for Gmail, emails included</p>
+    </div>
+  </section>
+
+  <section class="tile marquee">
+    <img class="icon" src="../../extension/icons/icon128.png" alt="">
+    <p class="name">Dusk</p>
+    <p class="tag">Dark mode for all of Gmail, including your emails. Readable by design.</p>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="view"><iframe data-src="mail.html?view=message&theme=graphite"></iframe></div>
+    </div>
+  </section>
+
+<script>
+  const t = new URLSearchParams(location.search).get('t') || 'small';
+  const el = document.querySelector('.tile.' + t);
+  el.classList.add('on');
+  const [w, h] = t === 'marquee' ? [1400, 560] : [440, 280];
+  document.body.style.width = w + 'px'; document.body.style.height = h + 'px';
+  for (const f of el.querySelectorAll('iframe[data-src]')) f.src = f.dataset.src;
+</script>
+</body>
+</html>

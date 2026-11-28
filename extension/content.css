@@ -1,0 +1,116 @@
+/*
+ * Dusk: dark mode for Gmail
+ * Every rule is inert until content.js adds classes to <html>,
+ * so turning the mode off restores Gmail exactly as it was.
+ */
+
+/* Filter strength per contrast level.
+ * --gdm-comp = 1 / (2 * invert - 1) exactly cancels the page filter for media. */
+html.gdm-on {
+  --gdm-invert: 0.9;   /* white -> #1a1a1a, black -> #e6e6e6 (about 14:1) */
+  --gdm-comp: 1.25;
+  --gdm-img: 0.9;      /* slight dimming so bright photos don't glare */
+  --gdm-tint: ;        /* empty, or url(#gdm-tint) for a colored theme */
+  --gdm-untint: ;
+  --gdm-sel-bar: #e3e3e3;
+}
+html.gdm-on.gdm-soft { --gdm-invert: 0.86; --gdm-comp: 1.3889; }
+html.gdm-on.gdm-high { --gdm-invert: 1;    --gdm-comp: 1; }
+html.gdm-on.gdm-nodim { --gdm-img: 1; }
+html.gdm-on.gdm-tinted { --gdm-tint: url(#gdm-tint); --gdm-untint: url(#gdm-untint); }
+html.gdm-page.gdm-neutral { --gdm-sel-bar: #1f1f1f; } /* inverted by the page filter -> light */
+
+@media screen {
+  /* Gmail's light theme: the whole page (UI + mail) is darkened, then tinted. */
+  html.gdm-page {
+    filter: invert(var(--gdm-invert)) hue-rotate(180deg) var(--gdm-tint) !important;
+    /* Without an explicit root background the canvas would stay white. */
+    background-color: #ffffff;
+  }
+
+  /* Gmail's own dark theme: only light areas are darkened; the tint covers all. */
+  html.gdm-islands.gdm-tinted {
+    filter: var(--gdm-tint) !important;
+  }
+  html.gdm-islands .gdm-island {
+    filter: invert(var(--gdm-invert)) hue-rotate(180deg) !important;
+  }
+
+  /* Photos, videos and image backgrounds (video thumbnails, banners) keep
+     their real colors: this exactly undoes the page filter. */
+  html.gdm-page :is(img, video, canvas, embed, object, .gdm-bgimg),
+  html.gdm-islands .gdm-island :is(img, video, canvas, embed, object, .gdm-bgimg) {
+    filter: brightness(var(--gdm-img)) var(--gdm-untint) hue-rotate(180deg) invert(1) contrast(var(--gdm-comp)) !important;
+  }
+  html.gdm-islands.gdm-tinted :is(img, video, canvas, embed, object):not(.gdm-island *) {
+    filter: var(--gdm-untint) !important;
+  }
+
+  /* Exceptions that must stay with the page filter:
+     Gmail's single-color UI icons/logo, transparent logos inside e-mails,
+     and anything inside an already-restored image background. */
+  html.gdm-page img:is([src*="cleardot"], [src*="logo_gmail"], [src*="/icons/"], [src*="dp.png"], [src*="dp2x.png"]):not(.a3s img),
+  html.gdm-islands .gdm-island img[src*="cleardot"],
+  html.gdm-on .a3s img.gdm-graphic:not(.gdm-bgimg *),
+  html.gdm-on .gdm-bgimg :is(img, video, canvas, embed, object, .gdm-bgimg) {
+    filter: none !important;
+  }
+
+  /* Text whose contrast would fall below WCAG gets a corrected color. */
+  html.gdm-on .gdm-fix { color: var(--gdm-fg) !important; }
+  html.gdm-on .gdm-fixbg { background-color: var(--gdm-bg) !important; }
+
+  /* Read vs unread conversations (page mode).
+     Gmail's light list shows unread rows bright white and read rows grayed;
+     inversion flips that, so unread rows end up darkest and read rows look
+     raised. These source colors are chosen so that, after the page filter,
+     unread rows are raised and bright and read rows recede.
+     Shown at Standard: unread bg #252525, text #e6e6e6 bold, snippet #afafaf;
+     read bg #1a1a1a, text #afafaf, snippet #9a9a9a. Every pair stays >= 4.5:1
+     at every contrast level (checked by dev/check-rows.cjs). */
+  html.gdm-page tr.zA.zE:not(.x7) { background-color: #f0f0f0 !important; }
+  html.gdm-page tr.zA.yO:not(.x7) { background-color: #ffffff !important; }
+  html.gdm-page tr.zA.zE :is(.yW span, .y6 span, .xW span, .bx0) { color: #000000 !important; }
+  html.gdm-page tr.zA.zE :is(.y2, .y2 span) { color: #444444 !important; }
+  html.gdm-page tr.zA.yO :is(.yW span, .y6 span, .xW span, .bx0) { color: #444444 !important; font-weight: 400 !important; }
+  html.gdm-page tr.zA.yO :is(.y2, .y2 span) { color: #5e5e5e !important; }
+
+  /* Themed accents: open conversation row gets a clear bar (>= 3:1),
+     the blue "important" markers become neutral. */
+  html.gdm-on.gdm-neutral tr.zA.aps {
+    box-shadow: inset 4px 0 0 var(--gdm-sel-bar) !important;
+  }
+  html.gdm-on.gdm-neutral :is(.pH, .aoj, .pH-A7) {
+    filter: grayscale(1) !important;
+  }
+
+  /* Status toast, also a polite live region for screen readers. */
+  .gdm-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 2147483647;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border: 1px solid #5c5c5c;
+    border-radius: 999px;
+    background: #1b1b1b;
+    color: #f2f2f2;
+    font: 500 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+  }
+  .gdm-toast.gdm-show { opacity: 1; }
+  .gdm-toast:empty { padding: 0; border: 0; }
+  /* Undo only the inversion, so the toast picks up the theme tint. */
+  html.gdm-page .gdm-toast {
+    filter: hue-rotate(180deg) invert(1) contrast(var(--gdm-comp));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gdm-toast { transition: none; }
+}

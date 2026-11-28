@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Dusk — Dark mode for Gmail",
+  "short_name": "Dusk",
+  "version": "2.0.0",
+  "description": "Dark mode for all of Gmail, including email content. Readable by design: text stays WCAG compliant.",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Dusk",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-dark-mode": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Toggle dark mode"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "css": ["content.css"],
+      "js": ["themes.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

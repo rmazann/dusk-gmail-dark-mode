@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dusk</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="themes.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top" data-mode="dark">
+      <span class="mark" aria-hidden="true">
+        <svg class="moon" viewBox="0 0 128 128" focusable="false">
+          <mask id="crescent"><rect width="128" height="128" fill="#fff"/><circle cx="88" cy="46" r="38" fill="#000"/></mask>
+          <circle cx="64" cy="64" r="46" fill="currentColor" mask="url(#crescent)"/>
+        </svg>
+        <svg class="sun" viewBox="0 0 128 128" focusable="false">
+          <circle cx="64" cy="64" r="25" fill="currentColor"/>
+          <path d="M64 12v14M64 102v14M12 64h14M102 64h14M27.2 27.2l9.9 9.9M90.9 90.9l9.9 9.9M27.2 100.8l9.9-9.9M90.9 37.1l9.9-9.9"
+                stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/>
+        </svg>
+      </span>
+      <div class="brand">
+        <h1>Dusk</h1>
+        <p id="mode-label" class="sub">Dark mode for Gmail</p>
+      </div>
+      <button id="toggle" class="switch switch-lg" type="button" role="switch" aria-checked="true" aria-label="Dark mode"></button>
+    </header>
+
+    <p id="native-note" class="card note" hidden>
+      Gmail's own dark theme is on, so only light areas are darkened.
+      Set Gmail's theme to Default for full control.
+    </p>
+
+    <fieldset class="group">
+      <legend><span>Theme</span><span id="theme-name" class="value"></span></legend>
+      <div id="swatches" class="card swatches"></div>
+    </fieldset>
+
+    <fieldset class="group">
+      <legend><span>Contrast</span><span id="contrast-hint" class="value"></span></legend>
+      <div class="segmented">
+        <label><input type="radio" name="contrast" value="soft"><span>Soft</span></label>
+        <label><input type="radio" name="contrast" value="standard"><span>Standard</span></label>
+        <label><input type="radio" name="contrast" value="high"><span>High</span></label>
+      </div>
+    </fieldset>
+
+    <div class="card list">
+      <label class="row"><span id="fixContrast-label">Fix low-contrast text</span><input class="switch" type="checkbox" role="switch" id="fixContrast" aria-labelledby="fixContrast-label"></label>
+      <label class="row"><span id="dimImages-label">Dim photos</span><input class="switch" type="checkbox" role="switch" id="dimImages" aria-labelledby="dimImages-label"></label>
+      <label class="row"><span id="neutralGray-label">Theme Gmail accents</span><input class="switch" type="checkbox" role="switch" id="neutralGray" aria-labelledby="neutralGray-label"></label>
+    </div>
+
+    <div class="card list">
+      <button id="edit-shortcut" class="row row-btn" type="button">
+        <span>Keyboard shortcut</span>
+        <span class="trail">
+          <kbd id="shortcut">⌥⇧D</kbd>
+          <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

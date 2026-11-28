@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tooling
+.claude/
+node_modules/
+__pycache__/
+
+# Build output (attached to GitHub Releases instead)
+*.zip

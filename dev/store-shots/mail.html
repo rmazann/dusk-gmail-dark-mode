@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mail (store screenshot mock)</title>
+<!-- Gmail-like test page for store screenshots. Uses Gmail's class names so
+     the real content.js / content.css apply. ?view=inbox|message -->
+<link rel="stylesheet" href="../../extension/content.css">
+<script src="shim.js"></script>
+<script src="../../extension/themes.js"></script>
+<script src="../../extension/content.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { font: 14px/1.45 Roboto, "Helvetica Neue", Arial, sans-serif; color: #1f1f1f; background: #f6f8fc; }
+  .top { height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 16px; }
+  .menu { width: 24px; height: 24px; display: grid; gap: 4px; align-content: center; padding: 0 8px; }
+  .menu i { display: block; height: 2px; background: #444746; border-radius: 1px; }
+  .logo { font-size: 22px; color: #444746; display: flex; align-items: center; gap: 10px; width: 170px; }
+  .logo svg { width: 30px; height: 30px; }
+  .search { flex: 1; max-width: 720px; height: 48px; border-radius: 24px; background: #e9eef6; display: flex; align-items: center; padding: 0 20px; color: #444746; font-size: 16px; gap: 14px; }
+  .avatar { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #7e57c2; color: #fff; display: grid; place-items: center; font-weight: 500; }
+  .wrap { display: flex; height: calc(100% - 64px); }
+  nav { width: 240px; padding: 4px 8px 0 8px; flex: none; }
+  .compose { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px 0 18px; border-radius: 16px; background: #c2e7ff; color: #001d35; font-weight: 500; margin: 0 0 12px 0; }
+  nav a { display: flex; justify-content: space-between; height: 32px; align-items: center; padding: 0 12px 0 26px; border-radius: 0 16px 16px 0; color: #1f1f1f; text-decoration: none; margin-left: -8px; }
+  nav a.on { background: #d3e3fd; font-weight: 700; color: #001d35; }
+  nav a b { font-size: 12px; }
+  [role=main] { flex: 1; margin: 0 16px 16px 0; background: #ffffff; border-radius: 16px; overflow: hidden; }
+  .bar { height: 48px; display: flex; align-items: center; padding: 0 16px; gap: 20px; color: #444746; border-bottom: 1px solid #f1f1f1; font-size: 13px; }
+  .tabs { display: flex; border-bottom: 1px solid #f1f1f1; }
+  .tabs div { width: 250px; padding: 14px 16px; color: #444746; font-weight: 500; }
+  .tabs div.on { color: #0b57d0; box-shadow: inset 0 -3px 0 #0b57d0; }
+  table.F { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  tr.zA td { height: 40px; border-bottom: 1px solid #f1f1f1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+  tr.zA.zE { background: #ffffff; }
+  tr.zA.yO { background: #f2f6fc; }
+  tr.zA.zE .yW span, tr.zA.zE .bx0 { font-weight: 700; color: #1f1f1f; }
+  tr.zA .y6 span { color: #1f1f1f; } tr.zA.zE .y6 span { font-weight: 700; }
+  tr.zA .y2 { color: #5e5e5e; }
+  tr.zA .xW { text-align: right; font-size: 12px; } tr.zA.zE .xW span { font-weight: 700; color: #1f1f1f; }
+  .ck { width: 56px; color: #c4c7c5; } .yW { width: 190px; } .xW { width: 80px; }
+  .lbl { display: inline-block; font-size: 12px; border-radius: 4px; padding: 0 6px; margin-right: 6px; font-weight: 500; }
+  .card { padding: 20px 24px 20px 72px; height: calc(100% - 49px); box-sizing: border-box; overflow: hidden; }
+  h2.hP { font-size: 22px; font-weight: 400; margin: 0 0 18px; }
+  .chip { display: inline-block; vertical-align: middle; background: #ddd; color: #444; border-radius: 4px; padding: 0 6px; font-size: 12px; margin-left: 8px; }
+  .gE { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px -56px; }
+  .gE img { width: 40px; height: 40px; border-radius: 50%; }
+  .gD { font-weight: 700; } .go { color: #5e5e5e; font-size: 12px; } .g3 { color: #5e5e5e; font-size: 12px; margin-left: auto; }
+  html[data-view=inbox] .card, html[data-view=message] .list { display: none; }
+</style>
+<script>document.documentElement.dataset.view = new URLSearchParams(location.search).get('view') || 'message';</script>
+</head>
+<body>
+  <div class="top">
+    <div class="menu"><i></i><i></i><i></i></div>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="19" rx="3" fill="#5b8def"/><path d="M4 9l12 9 12-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      Mail
+    </div>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#444746" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="#444746" stroke-width="2" stroke-linecap="round"/></svg>
+      Search mail
+    </div>
+    <div class="avatar">J</div>
+  </div>
+  <div class="wrap">
+    <nav role="navigation">
+      <div class="compose">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="#001d35" stroke-width="2" stroke-linejoin="round"/></svg>
+        Compose
+      </div>
+      <a class="on" href="#inbox">Inbox <b>4</b></a>
+      <a href="#starred">Starred</a>
+      <a href="#snoozed">Snoozed</a>
+      <a href="#sent">Sent</a>
+      <a href="#drafts">Drafts <b>2</b></a>
+      <a href="#more">More</a>
+    </nav>
+    <div role="main">
+      <div class="bar">
+        <span>☐ ▾</span><span>↻</span><span>⋮</span>
+        <span style="margin-left:auto">1–50 of 1,284</span>
+      </div>
+
+      <!-- Inbox view -->
+      <div class="list">
+        <div class="tabs"><div class="on">Primary</div><div>Promotions</div><div>Social</div><div>Updates</div></div>
+        <table class="F"><tbody>
+          <tr class="zA zE"><td class="ck">☐ ☆</td><td class="yW"><span>Jordan Lee</span></td><td><span class="y6"><span>Q4 planning — draft agenda</span></span><span class="y2"> — Here's the agenda for Thursday. Let me know if anything is missing before…</span></td><td class="xW"><span>10:42 AM</span></td></tr>
+          <tr class="zA zE aps"><td class="ck">☐ ☆</td><td class="yW"><span>Northwind Weekly</span></td><td><span class="y6"><span>November update: what's new this month</span></span><span class="y2"> — Three new features, a faster sync and a few fixes you asked for…</span></td><td class="xW"><span>9:15 AM</span></td></tr>
+          <tr class="zA zE"><td class="ck">☐ ☆</td><td class="yW"><span>Priya Natarajan</span></td><td><span class="y6"><span>Design review notes</span></span><span class="y2"> — Thanks everyone! I've summarised the feedback in the doc, main points…</span></td><td class="xW"><span>8:03 AM</span></td></tr>
+          <tr class="zA zE"><td class="ck">☐ ☆</td><td class="yW"><span>Calendar</span></td><td><span class="y6"><span>Reminder: Team sync @ Fri 2pm</span></span><span class="y2"> — Join with the meeting link in the event. Agenda attached.</span></td><td class="xW"><span>7:30 AM</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Sam Okafor</span></td><td><span class="y6"><span>Re: Photos from the offsite</span></span><span class="y2"> — These came out great. I uploaded the rest to the shared album.</span></td><td class="xW"><span>Nov 27</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Travel Desk</span></td><td><span class="y6"><span>Your trip to Lisbon is confirmed</span></span><span class="y2"> — Booking reference K7Q2LM. Check-in opens 24 hours before departure.</span></td><td class="xW"><span>Nov 27</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Alex Morgan</span></td><td><span class="y6"><span>Lunch next week?</span></span><span class="y2"> — Would Tuesday or Wednesday work for you? There's a new place near…</span></td><td class="xW"><span>Nov 26</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Billing</span></td><td><span class="y6"><span>Your November invoice is ready</span></span><span class="y2"> — Thanks for being a customer. Your invoice is attached as a PDF.</span></td><td class="xW"><span>Nov 26</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Mia Fischer</span></td><td><span class="y6"><span>Slides for Monday</span></span><span class="y2"> — Attached the latest version. I moved the roadmap to the end.</span></td><td class="xW"><span>Nov 25</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Book Club</span></td><td><span class="y6"><span>December pick: vote now</span></span><span class="y2"> — Four great options this month. Voting closes Sunday night.</span></td><td class="xW"><span>Nov 24</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Chris Duarte</span></td><td><span class="y6"><span>Re: Weekend hike</span></span><span class="y2"> — Forecast looks clear. Let's meet at the trailhead at 8.</span></td><td class="xW"><span>Nov 23</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Northwind Support</span></td><td><span class="y6"><span>Your request #4821 was resolved</span></span><span class="y2"> — We hope we were able to help. Reply to this email to reopen.</span></td><td class="xW"><span>Nov 22</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Nina Park</span></td><td><span class="y6"><span>Recipe you asked about</span></span><span class="y2"> — Here it is! The secret is to let the dough rest overnight.</span></td><td class="xW"><span>Nov 21</span></td></tr>
+          <tr class="zA yO"><td class="ck">☐ ☆</td><td class="yW"><span>Jordan Lee</span></td><td><span class="y6"><span>Budget sheet v2</span></span><span class="y2"> — Updated with the numbers from finance. Highlighted the changes.</span></td><td class="xW"><span>Nov 20</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <!-- Message view: a typical HTML newsletter -->
+      <div class="card">
+        <h2 class="hP">November update: what's new this month <span class="chip">Inbox</span></h2>
+        <div class="gE">
+          <img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23e8710a'/%3E%3Ctext x='20' y='27' font-size='19' text-anchor='middle' fill='%23fff' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E">
+          <div><span class="gD">Northwind Weekly</span> <span class="go">&lt;news@northwind.example&gt;</span><br><span class="go">to me</span></div>
+          <span class="g3">9:15 AM (3 hours ago)</span>
+        </div>
+        <div class="ii gt"><div class="a3s aiL">
+          <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#eeeeee"><tr><td align="center" style="padding:16px">
+            <table width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="font-family:Arial,sans-serif">
+              <tr><td bgcolor="#1a73e8" style="padding:22px 28px;color:#ffffff;font-size:26px;font-weight:bold">Northwind · November</td></tr>
+              <tr><td style="padding:22px 28px 6px;color:#333333;font-size:15px;line-height:1.5">
+                Hi Jamie, this month we shipped <a href="#" style="color:#1a73e8">three new features</a>, a faster sync engine and a handful of fixes you asked for. Here are the highlights.
+              </td></tr>
+              <tr><td style="padding:10px 28px">
+                <img width="544" height="170" alt="Campaign image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 544 170'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff7a59'/%3E%3Cstop offset='.5' stop-color='%23ffd166'/%3E%3Cstop offset='1' stop-color='%2306d6a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='544' height='170' fill='url(%23g)'/%3E%3Ccircle cx='450' cy='62' r='34' fill='%23ffffff' opacity='.85'/%3E%3Cpath d='M0 150 L130 84 L235 138 L350 74 L544 150 L544 170 L0 170Z' fill='%23264653'/%3E%3C/svg%3E">
+              </td></tr>
+              <tr><td style="padding:8px 28px;color:#666666;font-size:14px;line-height:1.5">
+                <b style="color:#222222">Offline mode.</b> Keep working on the train; changes sync when you're back online.<br>
+                <b style="color:#222222">Shared folders.</b> Invite your team and set permissions per folder.
+              </td></tr>
+              <tr><td style="padding:8px 28px"><table bgcolor="#fff3cd" width="100%"><tr><td style="padding:12px;color:#856404;font-size:14px">Note: the legacy app stops working on December 15.</td></tr></table></td></tr>
+              <tr><td align="center" style="padding:18px"><a href="#" style="background:#34a853;color:#ffffff;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block">Try it now</a></td></tr>
+              <tr><td style="padding:14px 28px;color:#b0b0b0;font-size:12px">
+                You received this email because you subscribed. <font color="#c8c8c8">Unsubscribe</font> · Northwind, 1 Example Street
+              </td></tr>
+            </table>
+          </td></tr></table>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

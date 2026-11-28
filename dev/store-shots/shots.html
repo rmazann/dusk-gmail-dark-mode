@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dusk store screenshots</title>
+<!-- 1280x800 Chrome Web Store screenshots. ?n=1..4 picks the shot. -->
+<style>
+  @font-face { font-family: Inter; src: url("../../extension/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; }
+  body { width: 1280px; height: 800px; overflow: hidden; background: #111214; color: #f2f2f2; font-family: Inter, system-ui, sans-serif; position: relative; }
+  .shot { display: none; position: absolute; inset: 0; }
+  .shot.on { display: block; }
+  h1 { position: absolute; left: 64px; top: 40px; margin: 0; font-size: 34px; font-weight: 650; letter-spacing: -0.02em; }
+  .sub { position: absolute; left: 64px; top: 88px; margin: 0; font-size: 18px; color: #a9abb0; }
+  .window { position: absolute; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #2c2d31, 0 24px 60px rgba(0,0,0,.55); }
+  .window .chrome { height: 28px; background: #26272b; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .window .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #4a4b50; }
+  .window .view { position: relative; overflow: hidden; }
+  .window iframe { border: 0; transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+  .popup { position: absolute; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #3a3b40, 0 18px 50px rgba(0,0,0,.6); }
+  .popup iframe { border: 0; display: block; width: 320px; }
+  .tag { position: absolute; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #26272b; color: #e6e6e6; }
+  .tag.lit { background: #f2f2f2; color: #111; }
+</style>
+</head>
+<body>
+
+<!-- 1. Hero: open newsletter in dark mode + popup -->
+<section class="shot" data-n="1">
+  <h1>Dark mode for all of Gmail, including your emails</h1>
+  <p class="sub">Newsletters, tables and replies turn dark. Photos keep their real colors.</p>
+  <div class="window" style="left:64px; top:140px; width:1152px; height:620px">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="view" style="height:592px"><iframe data-src="mail.html?view=message&theme=graphite" data-w="1440" data-h="740" data-s="0.8"></iframe></div>
+  </div>
+  <div class="popup" style="right:40px; top:120px"><iframe data-popup="theme=graphite" height="428"></iframe></div>
+</section>
+
+<!-- 2. Before / after -->
+<section class="shot" data-n="2">
+  <h1>Readable by design</h1>
+  <p class="sub">Low-contrast email text is recolored just enough to meet WCAG (AA, or AAA in High mode).</p>
+  <div class="window" style="left:64px; top:150px; width:568px; height:600px">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="view" style="height:572px"><iframe data-src="mail.html?view=message&enabled=0" data-w="1440" data-h="930" data-s="0.62" data-x="-254"></iframe></div>
+  </div>
+  <div class="window" style="left:648px; top:150px; width:568px; height:600px">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="view" style="height:572px"><iframe data-src="mail.html?view=message&theme=graphite" data-w="1440" data-h="930" data-s="0.62" data-x="-254"></iframe></div>
+  </div>
+  <span class="tag lit" style="left:80px; top:702px">Before</span>
+  <span class="tag" style="left:664px; top:702px">With Dusk</span>
+</section>
+
+<!-- 3. Themes: inbox in Ocean + popup -->
+<section class="shot" data-n="3">
+  <h1>Six themes, three contrast levels</h1>
+  <p class="sub">Graphite, Midnight, Ocean, Forest, Mocha and Plum. Unread mail stands out, read mail recedes.</p>
+  <div class="window" style="left:64px; top:140px; width:1152px; height:620px">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="view" style="height:592px"><iframe data-src="mail.html?view=inbox&theme=ocean" data-w="1440" data-h="740" data-s="0.8"></iframe></div>
+  </div>
+  <div class="popup" style="right:40px; top:120px"><iframe data-popup="theme=ocean" height="428"></iframe></div>
+</section>
+
+<!-- 4. Themes grid -->
+<section class="shot" data-n="4">
+  <h1>Pick the tone you like</h1>
+  <p class="sub">Every theme keeps the same contrast. One shortcut turns it on or off: Alt+Shift+D.</p>
+  <div id="grid"></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get('n') || '1';
+  const shot = document.querySelector(`.shot[data-n="${n}"]`);
+  shot.classList.add('on');
+
+  if (n === '4') {
+    const themes = [['graphite','Graphite'],['midnight','Midnight'],['ocean','Ocean'],['forest','Forest'],['mocha','Mocha'],['plum','Plum']];
+    const grid = document.getElementById('grid');
+    themes.forEach(([id, name], i) => {
+      const x = 64 + (i % 3) * 392, y = 140 + Math.floor(i / 3) * 316;
+      grid.insertAdjacentHTML('beforeend',
+        `<div class="window" style="left:${x}px; top:${y}px; width:368px; height:292px">
+           <div class="view" style="height:292px"><iframe data-src="mail.html?view=inbox&theme=${id}" data-w="1440" data-h="1142" data-s="0.2556"></iframe></div>
+         </div>
+         <span class="tag" style="left:${x + 12}px; top:${y + 248}px">${name}</span>`);
+    });
+  }
+
+  for (const f of shot.querySelectorAll('iframe[data-src]')) {
+    const s = +f.dataset.s;
+    f.width = f.dataset.w; f.height = f.dataset.h;
+    f.style.transform = `translateX(${(+f.dataset.x || 0)}px) scale(${s})`;
+    f.src = f.dataset.src;
+  }
+
+  // The real popup.html, with the shim injected before its scripts.
+  fetch('../../extension/popup.html').then((r) => r.text()).then((html) => {
+    for (const f of shot.querySelectorAll('iframe[data-popup]')) {
+      const shim = `<script>window.__SHIM_Q='${f.dataset.popup}'<\/script>`;
+      f.srcdoc = html
+        .replace('<head>', `<head><base href="${new URL('../../extension/', location.href)}">`)
+        .replace('<link rel="stylesheet"', `${shim}<script src="${new URL('shim.js', location.href)}"><\/script><link rel="stylesheet"`);
+    }
+  });
+</script>
+</body>
+</html>
